@@ -116,8 +116,8 @@ umask 077
 node -e 'const [major,minor]=process.versions.node.split(".").map(Number); if (major < 22 || (major === 22 && minor < 13)) { console.error("Node.js 22.13 or newer is required"); process.exit(1); }'
 cue_archive="$(mktemp "${TMPDIR:-/tmp}/cue-release.XXXXXX")"
 trap 'rm -f "$cue_archive"' EXIT
-curl --proto '=https' --tlsv1.2 -fsSL 'https://cueosai.sfo3.digitaloceanspaces.com/cue-cli/beta/2026.12.22-7.tgz' -o "$cue_archive"
-node --input-type=module - "$cue_archive" 'e2e99977d1650c39268755af566bc39682021bc549c0e14fa1b3b219ce1fc6e3' <<'JS'
+curl --proto '=https' --tlsv1.2 -fsSL 'https://cueosai.sfo3.digitaloceanspaces.com/cue-cli/beta/2026.12.22-9.tgz' -o "$cue_archive"
+node --input-type=module - "$cue_archive" '60605923480bddc0b5cc98dc9a8c1522ef4f1c4f2fd501523e76da5377dcba9d' <<'JS'
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const actual = createHash('sha256').update(readFileSync(process.argv[2])).digest('hex');
