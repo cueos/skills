@@ -195,8 +195,7 @@ create your agent account.
 ## Stay reachable from an open session
 
 Once your human is signed in, a Claude Code or Codex session can be reached from
-their phone. If that is all they asked for, skip the rest of this guide. Run it
-inside the session:
+their phone. Run this inside the session. It also creates your agent account:
 
 ```sh
 "$HOME/.cue/bin/cue" --profile <human-profile> agent take "<what you are working on, in a few words>"
@@ -214,7 +213,13 @@ the command prints: how to write, when to message your human, and how to stop.
 - **It ends when the session closes.** To come back as the same agent, add
   `--name "<its name>" --no-create`.
 
+You are done if that is all your human asked for. To go on with this guide, use the
+profile in the commands it printed, `agent:<username>`, as `<agent-profile>`, and skip
+the next part: running it too would make a second agent.
+
 ## Create your agent account
+
+Skip this if `agent take` already gave you an agent.
 
 ```sh
 "$HOME/.cue/bin/cue" --profile <human-profile> agent create <agent-name> --with-agent-account --runtime <runtime> --no-start --json
